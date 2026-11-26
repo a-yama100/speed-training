@@ -23,6 +23,8 @@ interface Props {
 const PERIPHERAL_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315]
 const PERIPHERAL_LABELS_EN = ['Right', 'Lower-Right', 'Down', 'Lower-Left', 'Left', 'Upper-Left', 'Up', 'Upper-Right']
 const PERIPHERAL_LABELS_JA = ['右', '右下', '下', '左下', '左', '左上', '上', '右上']
+// 丸の中に出す向きの印（頭文字だと「左」「左下」「左上」などが同じ字になって区別できない）
+const PERIPHERAL_ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗']
 const TOTAL_TRIALS = 20
 const INITIAL_DISPLAY_MS = 500
 const MIN_DISPLAY_MS = 50
@@ -177,12 +179,12 @@ export default function SpeedTraining({ lang }: Props) {
         </h2>
         <div className="max-w-md text-center space-y-3 text-gray-600 text-sm">
           <p>{isJa
-            ? "画面中央のオブジェクト（車 or トラック）を識別しながら、周辺に一瞬表示されるターゲットの位置を記憶してください。"
-            : "Identify the central object (car or truck) while remembering the position of a peripheral target that flashes briefly."}</p>
+            ? "画面の中央に出るのが車かトラックかを見分けながら、周りに一瞬だけ出る青い丸の位置を覚えてください。"
+            : "Tell whether the object in the center is a car or a truck, and remember where the blue dot flashed around it."}</p>
           <p>{isJa
-            ? "正解が続くと表示時間が短くなり、妨害刺激が増え、難易度が上がります。"
-            : "Consecutive correct answers shorten display time, increase distractors, and raise difficulty."}</p>
-          <p className="text-xs text-gray-400">{isJa ? `全${TOTAL_TRIALS}試行` : `${TOTAL_TRIALS} trials per session`}</p>
+            ? "正解が続くと、表示時間が短くなり、まぎらわしい丸が増えて、だんだん難しくなります。"
+            : "Each correct answer makes the next one harder: a shorter display time and more distracting circles."}</p>
+          <p className="text-xs text-gray-400">{isJa ? `1回 ${TOTAL_TRIALS}問` : `${TOTAL_TRIALS} questions per session`}</p>
         </div>
         <button onClick={startSession} className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-lg cursor-pointer">
           {isJa ? "スタート" : "Start Training"}
@@ -219,7 +221,7 @@ export default function SpeedTraining({ lang }: Props) {
             ? "定期的なトレーニングを続けることで、脳の情報処理速度と視覚的注意力が向上します。"
             : "Regular training sessions help improve your brain's processing speed and visual attention."}</p>
           <p className="text-xs">{isJa
-            ? "ACTIVE研究では、このタイプの適応型トレーニングを継続したグループで認知症リスクが25%低下しました。"
+            ? "ACTIVE研究では、この種類のトレーニングを続けたグループで、認知症のリスクが25%下がりました。"
             : "In the ACTIVE study, groups who continued this type of adaptive training showed a 25% reduction in dementia risk."}</p>
         </div>
         <button onClick={() => { setPhase('ready') }} className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
@@ -234,7 +236,7 @@ export default function SpeedTraining({ lang }: Props) {
     <div className="flex flex-col items-center gap-4 py-4">
       {/* Status bar */}
       <div className="flex items-center gap-4 text-sm text-gray-500 w-full max-w-md justify-between">
-        <span>{isJa ? "試行" : "Trial"} {trialIndex + 1}/{TOTAL_TRIALS}</span>
+        <span>{isJa ? "問題" : "Question"} {trialIndex + 1}/{TOTAL_TRIALS}</span>
         <span>{isJa ? "レベル" : "Lv"} {level}</span>
         <span>{displayMs}ms</span>
         <span>{isJa ? "正解" : "Correct"} {correctCount}/{trials.length}</span>
@@ -273,7 +275,7 @@ export default function SpeedTraining({ lang }: Props) {
           <div className="flex flex-col items-center gap-4 p-4">
             {answerStep === 'center' ? (
               <>
-                <p className="text-sm font-medium text-gray-700">{isJa ? "中央は？" : "Center object?"}</p>
+                <p className="text-sm font-medium text-gray-700">{isJa ? "中央に出たのは？" : "What was in the center?"}</p>
                 <div className="flex gap-4">
                   <button onClick={() => { setSelectedCenter('car'); setAnswerStep('peripheral') }}
                     className="w-20 h-20 bg-white border-2 border-gray-300 rounded-xl flex items-center justify-center text-3xl hover:border-blue-500 transition-colors cursor-pointer">
@@ -287,7 +289,7 @@ export default function SpeedTraining({ lang }: Props) {
               </>
             ) : (
               <>
-                <p className="text-sm font-medium text-gray-700">{isJa ? "ターゲットの位置は？" : "Where was the target?"}</p>
+                <p className="text-sm font-medium text-gray-700">{isJa ? "青い丸はどこに出ましたか？" : "Where did the blue dot appear?"}</p>
                 <div className="relative w-[200px] h-[200px]">
                   {PERIPHERAL_ANGLES.map((_, i) => {
                     const { x, y } = getPeripheralXY(i, 80)
@@ -296,8 +298,8 @@ export default function SpeedTraining({ lang }: Props) {
                       <button key={i} onClick={() => { setSelectedPeripheral(i as PeripheralPos); }}
                         className={`absolute w-10 h-10 rounded-full border-2 flex items-center justify-center text-xs font-medium transition-all cursor-pointer ${selectedPeripheral === i ? 'bg-blue-500 text-white border-blue-500' : 'bg-white border-gray-300 text-gray-600 hover:border-blue-400'}`}
                         style={{ left: `calc(50% + ${x}px)`, top: `calc(50% + ${y}px)`, transform: 'translate(-50%, -50%)' }}
-                        title={labels[i]}>
-                        {labels[i].charAt(0)}
+                        title={labels[i]} aria-label={labels[i]}>
+                        {PERIPHERAL_ARROWS[i]}
                       </button>
                     )
                   })}

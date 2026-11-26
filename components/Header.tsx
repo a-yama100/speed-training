@@ -1,12 +1,17 @@
 "use client"
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export function Header() {
   const pathname = usePathname()
   const isJa = pathname.startsWith("/ja")
   const [menuOpen, setMenuOpen] = useState(false)
+
+  // ルートの layout は lang="en" 固定のため、/ja のページでは表示後に lang を ja にする
+  useEffect(() => {
+    document.documentElement.lang = isJa ? 'ja' : 'en'
+  }, [isJa])
 
   const navItems = isJa
     ? [

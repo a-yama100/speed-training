@@ -20,8 +20,8 @@ export function Footer() {
             </Link>
             <p className="text-gray-400 text-sm max-w-md">
               {isJa
-                ? "ACTIVE研究に基づく認知スピード処理トレーニング。視覚的注意力と情報処理速度を鍛えます。"
-                : "Cognitive speed-of-processing training inspired by the ACTIVE study. Train your visual attention and processing speed."}
+                ? "ACTIVE研究をもとにしたスピード処理トレーニング。目で見たものに注意を向ける力と、判断の速さを鍛えます。"
+                : "Speed-of-processing training based on the ACTIVE study. Train your visual attention and how quickly you process what you see."}
             </p>
           </div>
           <div className="flex gap-8 text-sm">
@@ -41,7 +41,7 @@ export function Footer() {
           </div>
         </div>
         <div className="pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-gray-500">
-          <span>{year} PH AI Works. All Rights Reserved.</span>
+          <span>&copy; {year} PH AI Works. All Rights Reserved.</span>
           <Link href={isJa ? (pathname.replace("/ja", "") || "/") : ("/ja" + pathname)} className="text-gray-400 hover:text-white transition-colors">
             {isJa ? "English" : "Japanese"}
           </Link>
