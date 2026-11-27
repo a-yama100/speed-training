@@ -219,10 +219,10 @@ export default function SpeedTraining({ lang }: Props) {
         <div className="max-w-md text-center text-sm text-gray-500 space-y-2">
           <p>{isJa
             ? "続けて取り組むと、正答率や到達レベルの変化を確かめられます。"
-            : "Regular training sessions help improve your brain's processing speed and visual attention."}</p>
+            : "If you keep practicing, you can track how your accuracy and level change."}</p>
           <p className="text-xs">{isJa
             ? "ACTIVE研究では、この種のトレーニングに追加のトレーニングも受けたグループで、認知症と診断されるリスクが25%低かったと報告されています。このツールで同じ効果があるかは確かめていません。"
-            : "In the ACTIVE study, groups who continued this type of adaptive training showed a 25% reduction in dementia risk."}</p>
+            : "In the ACTIVE study, the group that did this type of training and also received booster sessions had a 25% lower risk of a dementia diagnosis than the no-training group. We have not tested whether this tool has the same effect."}</p>
         </div>
         <button onClick={() => { setPhase('ready') }} className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
           {isJa ? "もう一度" : "Try Again"}

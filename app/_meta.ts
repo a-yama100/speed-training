@@ -44,7 +44,7 @@ export function siteMetadata(lang: Lang): Metadata {
       default: 'Speed Processing Training - Cognitive Training Based on the ACTIVE Study',
       template: '%s | Speed Processing Training',
     },
-    description: 'Free adaptive speed-of-processing training inspired by the landmark ACTIVE study. Train your visual attention and processing speed to build cognitive reserve.',
+    description: 'Free adaptive speed-of-processing training based on the ACTIVE study. Practice noticing and judging what you see quickly. The difficulty adjusts to how well you do.',
     keywords: ['cognitive training', 'speed of processing', 'ACTIVE study', 'brain training', 'visual attention', 'processing speed', 'cognitive reserve', 'dementia prevention', 'free brain training'],
     openGraph: {
       type: 'website',
@@ -52,14 +52,14 @@ export function siteMetadata(lang: Lang): Metadata {
       alternateLocale: 'ja_JP',
       siteName: 'Speed Processing Training',
       title: 'Speed Processing Training - Free Cognitive Training Based on the ACTIVE Study',
-      description: 'Free adaptive speed-of-processing training inspired by the ACTIVE study. Train your visual attention and processing speed to build cognitive reserve.',
+      description: 'Free adaptive speed-of-processing training based on the ACTIVE study. Practice noticing and judging what you see quickly.',
     },
     icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }] },
     robots: { index: true, follow: true },
     twitter: {
       card: 'summary_large_image',
       title: 'Speed Processing Training - Cognitive Training Based on the ACTIVE Study',
-      description: 'Free adaptive speed-of-processing training. Train visual attention and processing speed to build cognitive reserve.',
+      description: 'Free adaptive speed-of-processing training. Practice noticing and judging what you see quickly.',
     },
   }
 }
@@ -96,7 +96,7 @@ export function aboutMetadata(lang: Lang): Metadata {
   }
   return {
     title: 'About the ACTIVE Study Research',
-    description: 'Learn about the landmark ACTIVE study that demonstrated how speed-of-processing training can reduce dementia risk by 25% over 20 years.',
+    description: 'About the ACTIVE study and its results. In the 20-year follow-up, the speed-of-processing training group that also received booster sessions had a 25% lower risk of a dementia diagnosis than the no-training group.',
     alternates: alternatesFor(lang, '/about'),
     openGraph: { ...site.openGraph, url: pathFor(lang, '/about'), title: 'About the ACTIVE Study Research | Speed Processing Training' },
   }
