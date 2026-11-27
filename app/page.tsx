@@ -11,7 +11,7 @@ export default function HomePage() {
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Speed Processing Training</h1>
         {/* eslint-disable-next-line @next/next/no-img-element -- 同じ origin の静的ファイル。next/image の最適化は使わない */}
         <img src="/media/hero.webp" alt={ALT} width={1600} height={679} className="mt-5 mb-5 aspect-[1600/679] w-full rounded-xl object-cover" />
-        <p className="text-gray-500 text-sm max-w-lg mx-auto">
+        <p className="text-gray-500 text-sm">
           A visual attention exercise based on a study that followed people for 20 years and found a 25% lower risk of dementia. The difficulty adjusts to how well you do.
         </p>
       </div>

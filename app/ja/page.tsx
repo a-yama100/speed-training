@@ -11,7 +11,7 @@ export default function JaHomePage() {
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">処理速度トレーニング</h1>
         {/* eslint-disable-next-line @next/next/no-img-element -- 同じ origin の静的ファイル。next/image の最適化は使わない */}
         <img src="/media/hero.webp" alt={ALT} width={1600} height={679} className="mt-5 mb-5 aspect-[1600/679] w-full rounded-xl object-cover" />
-        <p className="text-gray-500 text-sm max-w-lg mx-auto">
+        <p className="text-gray-500 text-sm">
           20年間の追跡調査で、認知症になるリスクが25%下がったと報告された研究があります。このページは、その研究をもとにした目と注意力のトレーニングです。難易度は成績に合わせて自動で調整されます。
         </p>
       </div>
