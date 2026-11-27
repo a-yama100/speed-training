@@ -22,7 +22,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
               "url": isJa ? BASE + "/" : BASE + "/en",
               "inLanguage": lang,
               "description": isJa
-                ? "ACTIVE研究をもとにした、無料で使える処理速度トレーニングです。見たものに注意を向ける力と、判断の速さを鍛えます。"
+                ? "ACTIVE研究をもとにした、無料で使える処理速度トレーニングです。見たものにすばやく注意を向けて判断する練習ができます。"
                 : "Free adaptive cognitive speed-of-processing training inspired by the ACTIVE study. Train visual attention and processing speed.",
               "applicationCategory": "HealthApplication",
               "operatingSystem": "Web",

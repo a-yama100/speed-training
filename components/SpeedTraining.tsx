@@ -182,7 +182,7 @@ export default function SpeedTraining({ lang }: Props) {
             ? "画面の中央に出るのが車かトラックかを見分けながら、周りに一瞬だけ出る青い丸の位置を覚えてください。"
             : "Tell whether the object in the center is a car or a truck, and remember where the blue dot flashed around it."}</p>
           <p>{isJa
-            ? "正解が続くと、表示時間が短くなり、まぎらわしい丸が増えて、だんだん難しくなります。"
+            ? "正解すると、表示時間が短くなり、まぎらわしい丸が増えて、だんだん難しくなります。"
             : "Each correct answer makes the next one harder: a shorter display time and more distracting circles."}</p>
           <p className="text-xs text-gray-400">{isJa ? `1回あたり ${TOTAL_TRIALS}問` : `${TOTAL_TRIALS} questions per session`}</p>
         </div>
@@ -218,10 +218,10 @@ export default function SpeedTraining({ lang }: Props) {
         </div>
         <div className="max-w-md text-center text-sm text-gray-500 space-y-2">
           <p>{isJa
-            ? "トレーニングを定期的に続けると、脳の情報処理速度と視覚的注意力が向上します。"
+            ? "続けて取り組むと、正答率や到達レベルの変化を確かめられます。"
             : "Regular training sessions help improve your brain's processing speed and visual attention."}</p>
           <p className="text-xs">{isJa
-            ? "ACTIVE研究では、この種のトレーニングを続けたグループで、認知症のリスクが25%下がりました。"
+            ? "ACTIVE研究では、この種のトレーニングに追加のトレーニングも受けたグループで、認知症と診断されるリスクが25%低かったと報告されています。このツールで同じ効果があるかは確かめていません。"
             : "In the ACTIVE study, groups who continued this type of adaptive training showed a 25% reduction in dementia risk."}</p>
         </div>
         <button onClick={() => { setPhase('ready') }} className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors cursor-pointer">

@@ -20,7 +20,7 @@ export function siteMetadata(lang: Lang): Metadata {
         default: '処理速度トレーニング - ACTIVE研究をもとにした無料の脳トレ',
         template: '%s | 処理速度トレーニング',
       },
-      description: 'ACTIVE研究をもとにした、無料で使える処理速度トレーニングです。見たものに注意を向ける力と、判断の速さを鍛えます。難易度は成績に合わせて自動で調整されます。',
+      description: 'ACTIVE研究をもとにした、無料で使える処理速度トレーニングです。見たものにすばやく注意を向けて判断する練習ができます。難易度は成績に合わせて自動で調整されます。',
       openGraph: {
         type: 'website',
         locale: 'ja_JP',
@@ -89,7 +89,7 @@ export function aboutMetadata(lang: Lang): Metadata {
   if (lang === 'ja') {
     return {
       title: 'ACTIVE研究について',
-      description: 'ACTIVE研究の詳しい内容を紹介します。この研究では、20年間の追跡調査により、処理速度トレーニングで認知症のリスクが25%下がることが実証されました。',
+      description: 'ACTIVE研究の内容と結果を紹介します。20年間の追跡調査では、追加のトレーニングも受けた処理速度トレーニングのグループで、認知症と診断されるリスクが、トレーニングなしのグループより25%低かったと報告されています。',
       alternates: alternatesFor(lang, '/about'),
       openGraph: { ...site.openGraph, url: pathFor(lang, '/about'), title: 'ACTIVE研究について | 処理速度トレーニング' },
     }
