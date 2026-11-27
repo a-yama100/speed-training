@@ -33,5 +33,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },
+  // 日本語をルートに移したため、旧 URL の /ja と /ja/... はルートの同じパスへ恒久的に転送する
+  async redirects() {
+    return [
+      { source: '/ja', destination: '/', permanent: true },
+      { source: '/ja/:path*', destination: '/:path*', permanent: true },
+    ]
+  },
 }
 export default nextConfig
