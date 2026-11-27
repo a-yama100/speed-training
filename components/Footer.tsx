@@ -20,7 +20,7 @@ export function Footer() {
             </Link>
             <p className="text-gray-400 text-sm max-w-md">
               {isJa
-                ? "ACTIVE研究をもとにしたスピード処理トレーニングです。見たものに注意を向ける力と、判断の速さを鍛えます。"
+                ? "ACTIVE研究をもとにした処理速度トレーニングです。見たものに注意を向ける力と、判断の速さを鍛えます。"
                 : "Speed-of-processing training based on the ACTIVE study. Train your visual attention and how quickly you process what you see."}
             </p>
           </div>

@@ -175,7 +175,7 @@ export default function SpeedTraining({ lang }: Props) {
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
         <h2 className="text-2xl font-bold text-gray-900 text-center">
-          {isJa ? "スピード処理トレーニング" : "Speed Processing Training"}
+          {isJa ? "処理速度トレーニング" : "Speed Processing Training"}
         </h2>
         <div className="max-w-md text-center space-y-3 text-gray-600 text-sm">
           <p>{isJa
