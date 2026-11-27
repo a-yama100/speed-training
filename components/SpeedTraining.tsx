@@ -184,7 +184,7 @@ export default function SpeedTraining({ lang }: Props) {
           <p>{isJa
             ? "正解が続くと、表示時間が短くなり、まぎらわしい丸が増えて、だんだん難しくなります。"
             : "Each correct answer makes the next one harder: a shorter display time and more distracting circles."}</p>
-          <p className="text-xs text-gray-400">{isJa ? `1回 ${TOTAL_TRIALS}問` : `${TOTAL_TRIALS} questions per session`}</p>
+          <p className="text-xs text-gray-400">{isJa ? `1回あたり ${TOTAL_TRIALS}問` : `${TOTAL_TRIALS} questions per session`}</p>
         </div>
         <button onClick={startSession} className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-lg cursor-pointer">
           {isJa ? "スタート" : "Start Training"}
@@ -197,7 +197,7 @@ export default function SpeedTraining({ lang }: Props) {
     const accuracy = trials.length > 0 ? Math.round((correctCount / trials.length) * 100) : 0
     return (
       <div className="flex flex-col items-center gap-6 py-8">
-        <h2 className="text-2xl font-bold text-gray-900">{isJa ? "セッション結果" : "Session Results"}</h2>
+        <h2 className="text-2xl font-bold text-gray-900">{isJa ? "今回の結果" : "Session Results"}</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-lg">
           <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
             <div className="text-2xl font-bold text-blue-600">{accuracy}%</div>
@@ -205,7 +205,7 @@ export default function SpeedTraining({ lang }: Props) {
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
             <div className="text-2xl font-bold text-blue-600">{avgReaction}<span className="text-sm">ms</span></div>
-            <div className="text-xs text-gray-500 mt-1">{isJa ? "平均反応" : "Avg Reaction"}</div>
+            <div className="text-xs text-gray-500 mt-1">{isJa ? "平均反応時間" : "Avg Reaction"}</div>
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
             <div className="text-2xl font-bold text-blue-600">{level}</div>
@@ -213,15 +213,15 @@ export default function SpeedTraining({ lang }: Props) {
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
             <div className="text-2xl font-bold text-blue-600">{trials.length > 0 ? trials[trials.length - 1].displayMs : INITIAL_DISPLAY_MS}<span className="text-sm">ms</span></div>
-            <div className="text-xs text-gray-500 mt-1">{isJa ? "最終表示時間" : "Final Display"}</div>
+            <div className="text-xs text-gray-500 mt-1">{isJa ? "最後の表示時間" : "Final Display"}</div>
           </div>
         </div>
         <div className="max-w-md text-center text-sm text-gray-500 space-y-2">
           <p>{isJa
-            ? "定期的なトレーニングを続けることで、脳の情報処理速度と視覚的注意力が向上します。"
+            ? "トレーニングを定期的に続けると、脳の情報処理速度と視覚的注意力が向上します。"
             : "Regular training sessions help improve your brain's processing speed and visual attention."}</p>
           <p className="text-xs">{isJa
-            ? "ACTIVE研究では、この種類のトレーニングを続けたグループで、認知症のリスクが25%下がりました。"
+            ? "ACTIVE研究では、この種のトレーニングを続けたグループで、認知症のリスクが25%下がりました。"
             : "In the ACTIVE study, groups who continued this type of adaptive training showed a 25% reduction in dementia risk."}</p>
         </div>
         <button onClick={() => { setPhase('ready') }} className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors cursor-pointer">
@@ -275,7 +275,7 @@ export default function SpeedTraining({ lang }: Props) {
           <div className="flex flex-col items-center gap-4 p-4">
             {answerStep === 'center' ? (
               <>
-                <p className="text-sm font-medium text-gray-700">{isJa ? "中央に出たのは？" : "What was in the center?"}</p>
+                <p className="text-sm font-medium text-gray-700">{isJa ? "中央に表示されたのはどちらですか？" : "What was in the center?"}</p>
                 <div className="flex gap-4">
                   <button onClick={() => { setSelectedCenter('car'); setAnswerStep('peripheral') }}
                     className="w-20 h-20 bg-white border-2 border-gray-300 rounded-xl flex items-center justify-center text-3xl hover:border-blue-500 transition-colors cursor-pointer">
